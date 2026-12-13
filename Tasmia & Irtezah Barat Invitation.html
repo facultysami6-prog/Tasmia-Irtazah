@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barat Invitation | Tasmia Arif & Irtezah Zahid</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, Great Vibes, Amiri (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royalGreen: {
+                            950: '#062415',
+                            900: '#0B3B24',
+                            800: '#145334',
+                            700: '#1D6B44',
+                        },
+                        cream: {
+                            50: '#FDFCF9',
+                            100: '#FAF8F2',
+                            200: '#F3EFE6',
+                            300: '#E6DEC8',
+                        },
+                        gold: {
+                            300: '#F3E5AB',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#AA822B',
+                            700: '#805E1B',
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel Decorative"', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base & Scrollbar Styling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #062415;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(20, 83, 52, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.12) 0%, transparent 50%);
+            overflow-x: hidden;
+        }
+
+        /* Subtle Mughal Geometric Pattern Overlay */
+        .mughal-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.06'%3E%3Cpath d='M30 0l8.66 15H21.34L30 0zm0 60l8.66-15H21.34L30 60zM0 30l15-8.66v17.32L0 30zm60 0L45 21.34v17.32L60 30zM30 15l10.6 10.6L30 36.2 19.4 25.6 30 15z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Cream Paper Texture Effect */
+        .cream-card-bg {
+            background-color: #FAF8F2;
+            background-image: 
+                radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0),
+                linear-gradient(to bottom, #FDFCF9 0%, #FAF8F2 50%, #F3EFE6 100%);
+            background-size: 24px 24px, 100% 100%;
+        }
+
+        /* Gold Metallic Text Gradient */
+        .gold-text {
+            background: linear-gradient(135deg, #AA822B 0%, #D4AF37 35%, #F3E5AB 50%, #D4AF37 65%, #805E1B 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Royal Arch Clip / Border */
+        .royal-arch {
+            border-radius: 180px 180px 24px 24px;
+        }
+
+        /* Envelope / Curtain Intro Overlay */
+        #intro-overlay {
+            transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #intro-overlay.opened {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Toast Notification */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-0 sm:py-8 px-0 sm:px-4 font-cormorant text-royalGreen-900 antialiased selection:bg-royalGreen-900 selection:text-cream-100">
+
+    <!-- Floating Gold Dust Particle Canvas -->
+    <canvas id="gold-particles" class="fixed inset-0 pointer-events-none z-20"></canvas>
+
+    <!-- Toast Message Box (Replaces alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-royalGreen-900 text-cream-100 border border-gold-500 px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-sm sm:text-base opacity-0 translate-y-6 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-gold-400"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- =====================================================================
+         1. ROYAL ENVELOPE / CURTAIN REVEAL SCREEN
+    ====================================================================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-40 bg-royalGreen-950 mughal-pattern flex flex-col items-center justify-center p-6 text-center">
+        <!-- Decorative Corner Frames -->
+        <div class="absolute inset-4 sm:inset-8 border border-gold-500/30 rounded-3xl pointer-events-none"></div>
+        <div class="absolute inset-6 sm:inset-10 border border-gold-500/15 rounded-2xl pointer-events-none"></div>
+
+        <div class="max-w-md w-full flex flex-col items-center space-y-6 relative z-10">
+            <!-- Bismillah Calligraphy -->
+            <p class="font-arabic text-gold-400 text-2xl sm:text-3xl tracking-wide drop-shadow">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
+
+            <!-- Monogram Crest -->
+            <div class="relative w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center animate-float">
+                <!-- Outer Gold Ring SVG -->
+                <svg class="absolute inset-0 w-full h-full text-gold-500" viewBox="0 0 200 200" fill="none">
+                    <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
+                    <circle cx="100" cy="100" r="84" stroke="currentColor" stroke-width="2"/>
+                    <path d="M100 4 L106 16 L100 22 L94 16 Z" fill="currentColor"/>
+                    <path d="M100 196 L106 184 L100 178 L94 184 Z" fill="currentColor"/>
+                    <path d="M4 100 L16 94 L22 100 L16 106 Z" fill="currentColor"/>
+                    <path d="M196 100 L184 94 L178 100 L184 106 Z" fill="currentColor"/>
+                </svg>
+                <div class="text-center">
+                    <span class="font-cinzel text-3xl sm:text-4xl font-bold gold-text tracking-widest">T & I</span>
+                    <span class="block text-[11px] uppercase tracking-[0.3em] text-cream-200/80 mt-1">Barat</span>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <p class="text-gold-300/90 uppercase tracking-[0.25em] text-xs sm:text-sm font-semibold">
+                    Wedding Invitation
+                </p>
+                <h1 class="font-cinzel text-2xl sm:text-3xl text-cream-100 font-bold tracking-wide">
+                    Tasmia & Irtezah
+                </h1>
+                <p class="text-cream-200/80 italic text-base sm:text-lg">
+                    31st March &bull; Karachi
+                </p>
+            </div>
+
+            <!-- Open Invitation Button -->
+            <button id="open-card-btn" class="mt-4 group relative inline-flex items-center justify-center px-8 py-4 overflow-hidden font-cinzel font-bold text-sm sm:text-base tracking-widest text-royalGreen-950 uppercase bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 rounded-full shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:shadow-[0_0_40px_rgba(212,175,55,0.7)] transition-all duration-300 active:scale-95 cursor-pointer">
+                <span class="relative flex items-center gap-3">
+                    <i class="fa-solid fa-envelope-open-text text-royalGreen-900 group-hover:rotate-12 transition-transform"></i>
+                    Tap to Open Card
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. MAIN WEDDING INVITATION CARD CONTAINER
+    ====================================================================== -->
+    <main id="main-card" class="relative z-10 w-full max-w-[480px] sm:rounded-[36px] shadow-[0_25px_70px_rgba(0,0,0,0.65)] overflow-hidden border-y-0 sm:border-2 border-gold-500/60 cream-card-bg">
+        
+        <!-- Top Royal Dark Green Header Arch Banner -->
+        <header class="relative bg-royalGreen-900 mughal-pattern pt-10 pb-16 px-6 text-center text-cream-100 overflow-hidden">
+            <!-- Subtle Radial Glow -->
+            <div class="absolute inset-0 bg-gradient-to-b from-royalGreen-950/60 via-transparent to-royalGreen-950/80 pointer-events-none"></div>
+
+            <!-- Top Ornamental Border SVG -->
+            <div class="relative z-10 flex flex-col items-center">
+                <p class="font-arabic text-gold-400 text-2xl sm:text-3xl mb-3 drop-shadow-sm">
+                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </p>
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-gold-300/80 mb-5">
+                    In the name of Allah, the Most Gracious, the Most Merciful
+                </p>
+
+                <!-- Ornamental Gold Divider -->
+                <div class="flex items-center justify-center gap-3 w-48 mx-auto mb-5">
+                    <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold-500"></span>
+                    <i class="fa-solid fa-star-and-crescent text-gold-400 text-xs"></i>
+                    <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-gold-500"></span>
+                </div>
+
+                <!-- Host Family Invitation -->
+                <p class="font-cinzel text-gold-400 text-sm sm:text-base font-bold tracking-[0.15em] uppercase mb-1">
+                    Mr. & Mrs. Muhammad Arif Khan
+                </p>
+                <p class="text-cream-200/90 text-base sm:text-lg italic leading-relaxed max-w-xs mx-auto">
+                    Cordially request the honour of your gracious presence at the Barat ceremony of their beloved daughter
+                </p>
+            </div>
+
+            <!-- Bottom Scalloped / Arch Transition into Cream Card -->
+            <div class="absolute -bottom-1 left-0 right-0 h-8 bg-cream-100 rounded-t-[100%] border-t-2 border-gold-500/70"></div>
+        </header>
+
+        <!-- Main Cream Body Section -->
+        <section class="relative px-6 sm:px-9 pt-4 pb-12 text-center">
+            
+            <!-- Inner Decorative Gold Frame -->
+            <div class="border border-gold-500/40 rounded-3xl p-5 sm:p-7 relative bg-cream-50/60 shadow-inner">
+                <!-- Corner Ornaments -->
+                <div class="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-gold-600/70 rounded-tl-md"></div>
+                <div class="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-gold-600/70 rounded-tr-md"></div>
+                <div class="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-gold-600/70 rounded-bl-md"></div>
+                <div class="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-gold-600/70 rounded-br-md"></div>
+
+                <!-- BRIDE & GROOM NAMES -->
+                <div class="reveal py-3 space-y-2">
+                    <h2 class="font-cinzel text-3xl sm:text-4xl font-black text-royalGreen-900 tracking-wider leading-tight">
+                        TASMIA ARIF
+                    </h2>
+                    <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-royalGreen-700 font-semibold">
+                        D/O Muhammad Arif Khan
+                    </p>
+
+                    <!-- Ornamental "Weds" Divider -->
+                    <div class="py-3 flex items-center justify-center gap-4">
+                        <span class="h-[1px] w-14 bg-gradient-to-r from-transparent via-gold-600 to-gold-500"></span>
+                        <span class="font-script text-4xl sm:text-5xl text-gold-600 px-1 select-none">Weds</span>
+                        <span class="h-[1px] w-14 bg-gradient-to-l from-transparent via-gold-600 to-gold-500"></span>
+                    </div>
+
+                    <h2 class="font-cinzel text-3xl sm:text-4xl font-black text-royalGreen-900 tracking-wider leading-tight">
+                        IRTEZAH ZAHID
+                    </h2>
+                </div>
+
+                <!-- BARAT EVENT BADGE -->
+                <div class="reveal mt-6 mb-7">
+                    <div class="inline-block bg-royalGreen-900 text-cream-100 px-8 py-2.5 rounded-full border border-gold-500 shadow-md">
+                        <span class="font-cinzel text-base sm:text-lg font-bold tracking-[0.28em] text-gold-400 uppercase">
+                            &bull; BARAT &bull;
+                        </span>
+                    </div>
+                    <p class="mt-2.5 text-royalGreen-800 italic text-base sm:text-lg font-medium">
+                        Insha'Allah
+                    </p>
+                </div>
+
+                <!-- DATE & TIMINGS CARD -->
+                <div class="reveal bg-cream-200/80 border border-gold-500/40 rounded-2xl p-5 space-y-4 shadow-sm">
+                    <!-- Date Display -->
+                    <div class="border-b border-gold-500/30 pb-4">
+                        <p class="text-xs uppercase tracking-[0.25em] text-royalGreen-700 font-bold mb-1">
+                            Save The Date
+                        </p>
+                        <div class="flex items-center justify-center gap-3 text-royalGreen-900">
+                            <span class="font-cinzel text-3xl sm:text-4xl font-black text-gold-600">31<sup class="text-base">ST</sup></span>
+                            <span class="h-8 w-[1.5px] bg-gold-500/50"></span>
+                            <div class="text-left">
+                                <span class="block font-cinzel text-xl sm:text-2xl font-bold tracking-wider uppercase">March</span>
+                                <span class="block text-xs uppercase tracking-[0.2em] text-royalGreen-700 font-semibold">Evening Ceremony</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Timings Grid -->
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <div class="bg-cream-50 rounded-xl p-3 border border-gold-500/25 flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-royalGreen-900/10 text-royalGreen-900 flex items-center justify-center mb-1.5">
+                                <i class="fa-regular fa-clock text-sm text-gold-600"></i>
+                            </div>
+                            <span class="text-[11px] uppercase tracking-[0.18em] text-royalGreen-700 font-bold">Barat Timing</span>
+                            <span class="font-cinzel text-lg sm:text-xl font-bold text-royalGreen-900 mt-0.5">8:00 PM</span>
+                        </div>
+
+                        <div class="bg-cream-50 rounded-xl p-3 border border-gold-500/25 flex flex-col items-center">
+                            <div class="w-8 h-8 rounded-full bg-royalGreen-900/10 text-royalGreen-900 flex items-center justify-center mb-1.5">
+                                <i class="fa-solid fa-utensils text-sm text-gold-600"></i>
+                            </div>
+                            <span class="text-[11px] uppercase tracking-[0.18em] text-royalGreen-700 font-bold">Venue / Dinner</span>
+                            <span class="font-cinzel text-lg sm:text-xl font-bold text-royalGreen-900 mt-0.5">9:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIVE COUNTDOWN TIMER -->
+                <div class="reveal mt-6">
+                    <p class="text-xs uppercase tracking-[0.22em] text-royalGreen-800 font-bold mb-2.5">
+                        Counting Down To The Royal Celebration
+                    </p>
+                    <div id="countdown" class="grid grid-cols-4 gap-2 text-center">
+                        <div class="bg-royalGreen-900 text-cream-100 rounded-xl py-2.5 px-1 border border-gold-500/50 shadow">
+                            <span id="cd-days" class="block font-cinzel text-xl sm:text-2xl font-bold text-gold-400">00</span>
+                            <span class="text-[10px] uppercase tracking-widest text-cream-200/80">Days</span>
+                        </div>
+                        <div class="bg-royalGreen-900 text-cream-100 rounded-xl py-2.5 px-1 border border-gold-500/50 shadow">
+                            <span id="cd-hours" class="block font-cinzel text-xl sm:text-2xl font-bold text-gold-400">00</span>
+                            <span class="text-[10px] uppercase tracking-widest text-cream-200/80">Hours</span>
+                        </div>
+                        <div class="bg-royalGreen-900 text-cream-100 rounded-xl py-2.5 px-1 border border-gold-500/50 shadow">
+                            <span id="cd-mins" class="block font-cinzel text-xl sm:text-2xl font-bold text-gold-400">00</span>
+                            <span class="text-[10px] uppercase tracking-widest text-cream-200/80">Mins</span>
+                        </div>
+                        <div class="bg-royalGreen-900 text-cream-100 rounded-xl py-2.5 px-1 border border-gold-500/50 shadow">
+                            <span id="cd-secs" class="block font-cinzel text-xl sm:text-2xl font-bold text-gold-400">00</span>
+                            <span class="text-[10px] uppercase tracking-widest text-cream-200/80">Secs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VENUE & LOCATION SECTION -->
+                <div class="reveal mt-7 pt-6 border-t border-gold-500/30">
+                    <div class="w-11 h-11 rounded-full bg-royalGreen-900 text-gold-400 flex items-center justify-center mx-auto mb-3 shadow-md border border-gold-500">
+                        <i class="fa-solid fa-location-dot text-lg"></i>
+                    </div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-royalGreen-700 font-bold mb-1">
+                        Venue Location
+                    </p>
+                    <h3 class="font-cinzel text-lg sm:text-xl font-bold text-royalGreen-900">
+                        Kausar Town, Karachi
+                    </h3>
+                    <p class="text-sm sm:text-base text-royalGreen-800/90 mt-1 leading-snug">
+                        W633+8X7, Kausar Town Karachi, 75080, Pakistan
+                    </p>
+
+                    <!-- Interactive Google Maps Button -->
+                    <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=W633%2B8X7%2C+Kausar+Town+Karachi%2C+75080%2C+Pakistan" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-royalGreen-900 hover:bg-royalGreen-800 text-cream-100 font-cinzel text-xs sm:text-sm font-bold tracking-wider uppercase px-6 py-3.5 rounded-full border border-gold-500 shadow-lg hover:shadow-xl transition-all active:scale-95">
+                            <i class="fa-solid fa-map-location-dot text-gold-400 text-base"></i>
+                            <span>Open in Google Maps</span>
+                        </a>
+                        <button id="copy-address-btn"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cream-200 hover:bg-cream-300 text-royalGreen-900 font-semibold text-xs sm:text-sm px-4 py-3.5 rounded-full border border-gold-500/50 transition-all active:scale-95 cursor-pointer"
+                                title="Copy Location Code">
+                            <i class="fa-regular fa-copy text-gold-600"></i>
+                            <span>Copy Address</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- COMPLIMENTS & RSVP -->
+                <div class="reveal mt-7 pt-5 border-t border-gold-500/30 space-y-2">
+                    <p class="text-xs uppercase tracking-[0.22em] text-gold-600 font-bold">
+                        With Best Compliments From
+                    </p>
+                    <p class="font-cinzel text-base sm:text-lg font-bold text-royalGreen-900">
+                        Muhammad Arif Khan & Family
+                    </p>
+                    <p class="text-sm italic text-royalGreen-800/80 pt-1">
+                        "Your presence and prayers will make our celebration truly memorable."
+                    </p>
+                </div>
+
+                <!-- ACTION BUTTONS: SAVE DATE & SHARE ON WHATSAPP -->
+                <div class="reveal mt-7 pt-5 border-t border-gold-500/30 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="save-calendar-btn" class="inline-flex items-center justify-center gap-2 bg-cream-50 hover:bg-cream-200 text-royalGreen-900 font-cinzel text-xs font-bold tracking-wider uppercase py-3.5 px-4 rounded-xl border border-gold-500/60 shadow-sm transition-all active:scale-95 cursor-pointer">
+                        <i class="fa-regular fa-calendar-plus text-gold-600 text-base"></i>
+                        <span>Save The Date</span>
+                    </button>
+
+                    <button id="whatsapp-share-btn" class="inline-flex items-center justify-center gap-2 bg-[#145334] hover:bg-[#0B3B24] text-cream-100 font-cinzel text-xs font-bold tracking-wider uppercase py-3.5 px-4 rounded-xl border border-gold-500 shadow-sm transition-all active:scale-95 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-gold-400 text-base"></i>
+                        <span>Share Card</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer Strip -->
+        <footer class="bg-royalGreen-900 mughal-pattern py-4 px-6 text-center border-t border-gold-500/50">
+            <p class="font-script text-2xl text-gold-400">
+                Tasmia & Irtezah
+            </p>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-cream-200/70 mt-0.5">
+                Barat &bull; 31st March &bull; Karachi
+            </p>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         3. INTERACTIVE JAVASCRIPT LOGIC
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Envelope / Curtain Reveal Interaction
+            const introOverlay = document.getElementById('intro-overlay');
+            const openCardBtn = document.getElementById('open-card-btn');
+
+            openCardBtn.addEventListener('click', () => {
+                introOverlay.classList.add('opened');
+                triggerScrollReveals();
+            });
+
+            // 2. Scroll Reveal Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            function triggerScrollReveals() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, index) => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                entry.target.classList.add('active');
+                            }, index * 100);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                revealElements.forEach(el => observer.observe(el));
+            }
+            // Fallback reveal if user scrolls early
+            triggerScrollReveals();
+
+            // 3. Toast Notification Helper (No alert() used)
+            const toastEl = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            let toastTimeout;
+
+            function showToast(message) {
+                toastMsg.textContent = message;
+                toastEl.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                }, 3000);
+            }
+
+            // 4. Live Countdown Timer to Upcoming 31st March 8:00 PM
+            function getNextBaratDate() {
+                const now = new Date();
+                let targetYear = now.getFullYear();
+                let targetDate = new Date(targetYear, 2, 31, 20, 0, 0); // Month 2 = March
+                if (now > targetDate) {
+                    targetYear += 1;
+                    targetDate = new Date(targetYear, 2, 31, 20, 0, 0);
+                }
+                return targetDate;
+            }
+
+            const targetBaratDate = getNextBaratDate();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetBaratDate.getTime() - now;
+
+                if (distance <= 0) {
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-mins').textContent = '00';
+                    document.getElementById('cd-secs').textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 5. Copy Address using document.execCommand('copy')
+            const copyAddressBtn = document.getElementById('copy-address-btn');
+            copyAddressBtn.addEventListener('click', () => {
+                const addressText = "W633+8X7, Kausar Town Karachi, 75080, Pakistan";
+                const tempInput = document.createElement('textarea');
+                tempInput.value = addressText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast("Venue address copied!");
+                } catch (err) {
+                    showToast("Address: W633+8X7, Kausar Town Karachi");
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // 6. Save The Date (.ics Calendar File Download)
+            const saveCalendarBtn = document.getElementById('save-calendar-btn');
+            saveCalendarBtn.addEventListener('click', () => {
+                const year = targetBaratDate.getFullYear();
+                const icsContent = [
+                    "BEGIN:VCALENDAR",
+                    "VERSION:2.0",
+                    "PRODID:-//Barat Invitation//Tasmia & Irtezah//EN",
+                    "BEGIN:VEVENT",
+                    `DTSTART:${year}0331T150000Z`, // 8:00 PM PKT (UTC+5)
+                    `DTEND:${year}0331T190000Z`,   // 12:00 AM PKT
+                    "SUMMARY:Barat Ceremony: Tasmia Arif & Irtezah Zahid",
+                    "DESCRIPTION:Mr. & Mrs. Muhammad Arif Khan cordially invite you to the Barat ceremony of their daughter Tasmia Arif with Irtezah Zahid. Barat: 8:00 PM | Venue/Dinner: 9:00 PM.",
+                    "LOCATION:W633+8X7, Kausar Town Karachi, 75080, Pakistan",
+                    "END:VEVENT",
+                    "END:VCALENDAR"
+                ].join("\r\n");
+
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', 'Tasmia-Irtezah-Barat.ics');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast("Event added to your calendar downloads!");
+            });
+
+            // 7. Share Invitation on WhatsApp
+            const whatsappShareBtn = document.getElementById('whatsapp-share-btn');
+            whatsappShareBtn.addEventListener('click', () => {
+                const currentUrl = window.location.href.startsWith('http') ? `\n\n🔗 *Digital Card Link:* ${window.location.href}` : '';
+                const inviteMessage = 
+`*بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ*
+
+*Mr. & Mrs. Muhammad Arif Khan* cordially request the honour of your presence at the *BARAT* ceremony of their beloved daughter
+
+✨ *TASMIA ARIF* ✨
+       _Weds_
+✨ *IRTEZAH ZAHID* ✨
+
+📅 *Date:* 31st March
+🕗 *Barat Time:* 8:00 PM
+🍽️ *Venue / Dinner:* 9:00 PM
+📍 *Location:* Kausar Town, Karachi (W633+8X7, Kausar Town Karachi, 75080)
+🗺️ *Google Maps:* https://www.google.com/maps/search/?api=1&query=W633%2B8X7%2C+Kausar+Town+Karachi%2C+75080%2C+Pakistan${currentUrl}`;
+
+                const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(inviteMessage)}`;
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // 8. Subtle Gold Dust Floating Particles Canvas
+            const canvas = document.getElementById('gold-particles');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class GoldParticle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.2 + 0.6;
+                    this.speedY = -(Math.random() * 0.4 + 0.15);
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.alpha = Math.random() * 0.5 + 0.15;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    if (this.y < -10) {
+                        this.y = canvas.height + 10;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            const particleCount = Math.min(35, Math.floor(window.innerWidth / 25));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new GoldParticle());
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
